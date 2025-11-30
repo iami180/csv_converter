@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSV feldolgozás eredménye</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style_convert.css') }}">
+</head>
+<body>
+<div class="page">
+    <header>
+        <nav class="nav">
+            <div class="logo">
+                <div class="logo-badge">CSV</div>
+                <span>Webshop Árlista Automatizáló</span>
+            </div>
+            <div class="nav-links">
+                <a href="{{ url_for('index') }}">Vissza a főoldalra</a>
+            </div>
+        </nav>
+    </header>
+
+    <main class="section result-page">
+        <div class="result-header">
+            <h1 class="result-title">CSV feldolgozás eredménye</h1>
+            <p class="result-subtitle">
+                A rendszer lefuttatta a kért műveleteket a feltöltött fájlodon.  
+                Itt látod röviden az összefoglalót, és le is töltheted a tisztított CSV-t.
+            </p>
+        </div>
+
+        <!-- Felső összefoglaló kártya -->
+        <section class="result-summary-card">
+            <div class="result-summary-header">
+                <span class="result-summary-title">Feldolgozott fájl</span>
+                <span class="result-file-name">{{ result.file_name }}</span>
+            </div>
+
+            <div class="result-kpi-grid">
+                <div class="kpi-box">
+                    <div class="kpi-label">Eredeti sorok száma</div>
+                    <div class="kpi-value">{{ result.rows_count }}</div>
+                </div>
+                <div class="kpi-box">
+                    <div class="kpi-label">Tisztított sorok száma</div>
+                    <div class="kpi-value">{{ result.cleaned_count }}</div>
+                </div>
+                <div class="kpi-box">
+                    <div class="kpi-label">Oszlopok száma</div>
+                    <div class="kpi-value">{{ result.cols_count }}</div>
+                </div>
+            </div>
+
+            <div class="result-options-row">
+                <div>
+                    <div class="result-options-title">Alkalmazott műveletek:</div>
+                    <div class="chip-row">
+                        {% if 'clean_headers' in result.options %}
+                            <span class="chip">Fejléc tisztítása</span>
+                        {% endif %}
+                        {% if 'net_to_gross' in result.options %}
+                            <span class="chip">Nettó → bruttó (27% ÁFA)</span>
+                        {% endif %}
+                        {% if 'normalize_stock' in result.options %}
+                            <span class="chip">Készlet normalizálás</span>
+                        {% endif %}
+                        {% if 'remove_empty' in result.options %}
+                            <span class="chip">Üres / hibás sorok törlése</span>
+                        {% endif %}
+                        {% if not result.options %}
+                            <span class="chip chip-muted">Nem lett művelet alkalmazva</span>
+                        {% endif %}
+                    </div>
+                </div>
+
+                <div class="result-plan-info">
+                    <div class="plan-label">Csomag:</div>
+                    <div class="plan-value">{{ result.plan|default('–') }}</div>
+                    <div class="plan-helper">
+                        Webshop: {{ result.platform|default('nincs megadva') }}
+                    </div>
+                </div>
+            </div>
+
+            <div class="result-actions">
+                <!-- letöltés URL-t írd át arra, amit a backendben használsz -->
+                <a href="{{ url_for('download_cleaned') }}" class="btn-primary result-btn">
+                    Tisztított CSV letöltése
+                </a>
+                <a href="{{ url_for('index') }}" class="btn-secondary result-btn">
+                    Új fájl feltöltése →
+                </a>
+            </div>
+        </section>
+
+        <!-- Log / napló -->
+        <section class="result-log-card">
+            <h2 class="result-log-title">Feldolgozási napló (röviden)</h2>
+
+            <ul class="result-log-list">
+                <li>Fájl: {{ result.file_name }}</li>
+                <li>Sorok száma: {{ result.rows_count }}</li>
+                <li>Oszlopok száma: {{ result.cols_count }}</li>
+                <li>Választott csomag: {{ result.plan or 'nincs' }}</li>
+                <li>Webshop típus: {{ result.platform or 'nincs' }}</li>
+                <li>Bekapcsolt opciók:
+                    {% if result.options %}
+                        {{ result.options|join(', ') }}
+                    {% else %}
+                        nincs
+                    {% endif %}
+                </li>
+            </ul>
+
+            {% if result.messages %}
+                <hr class="result-log-divider">
+                <ul class="result-log-list">
+                    {% for msg in result.messages %}
+                        <li>{{ msg }}</li>
+                    {% endfor %}
+                </ul>
+            {% endif %}
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-inner">
+            <div>© {{ year }} Webshop Árlista Automatizáló • CSV konvertálás & árfrissítés</div>
+            <div class="footer-links">
+                <a href="{{ url_for('index') }}">Főoldal</a>
+            </div>
+        </div>
+    </footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <title>CSV Converter</title>
+
+    <script>
+        // görgetés a konvertáló szekcióhoz
+        function scrollToContact(event) {
+            event.preventDefault();
+            const target = document.getElementById('contact');
+            if (target) {
+                target.scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+    </script>
+</head>
+<body>
+<div class="page">
+    <header>
+        <nav class="nav">
+            <div class="logo">
+                <div class="logo-badge">CSV</div>
+                <span>Webshop Árlista Automatizáló</span>
+            </div>
+            <div class="nav-links">
+                <a href="#services">Szolgáltatások</a>
+                <a href="#pricing">Árak</a>
+                <a href="#contact">CSV konvertálás</a>
+            </div>
+            <button class="nav-cta" onclick="scrollToContact(event)">CSV feltöltése</button>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Hero -->
+        <section class="section hero" id="top">
+            <div>
+                <h1 class="hero-title">
+                    Automatikus árlista &amp; készlet <span>CSV konvertálás</span> webshopoknak
+                </h1>
+                <p class="hero-subtitle">
+                    Töltsd fel a beszállítói árlistát, a rendszer automatikusan
+                    <strong>kitakarítja, átrendezi és előkészíti</strong>
+                    Shoprenter / WooCommerce / Shopify importhoz. Excel-szenvedés nélkül.
+                </p>
+
+                <div class="hero-badges">
+                    <div class="badge badge-strong">⚡ Automatikus átalakítás (pár kattintás)</div>
+                    <div class="badge">🧾 Nettó → bruttó számítás</div>
+                    <div class="badge">📦 Készlet &amp; SKU egyeztetés</div>
+                </div>
+
+                <div class="hero-actions">
+                    <button class="btn-primary" onclick="scrollToContact(event)">
+                        CSV feltöltése &amp; konvertálás &rarr;
+                    </button>
+                    <a href="#pricing">
+                        <button class="btn-secondary" type="button">
+                            Árak / funkciók megtekintése
+                        </button>
+                    </a>
+                </div>
+
+                <p class="hero-meta">
+                    <strong>Kinek szól?</strong> Shoprenter, WooCommerce, Shopify vagy saját fejlesztésű webshop tulajdonosoknak,
+                    akik egy automatizált eszközzel akarják megoldani az árlista-importot, nem manuális Excel-bűvészkedéssel.
+                </p>
+            </div>
+
+            <aside class="hero-card">
+                <div class="hero-card-header">
+                    <div class="dot-row">
+                        <div class="dot"></div>
+                        <div class="dot"></div>
+                        <div class="dot"></div>
+                    </div>
+                    <span>CSV &rarr; Webshop import (automatikusan)</span>
+                </div>
+
+                <div class="hero-card-body">
+                    <div class="card-tag">
+                        <span>input:</span> beszallito_arlista.csv
+                    </div>
+                    <table class="card-table">
+                        <thead>
+                        <tr>
+                            <th>SKU</th>
+                            <th>Nettó ár</th>
+                            <th>Bruttó ár</th>
+                            <th>Készlet</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        <tr>
+                            <td>ABC-123</td>
+                            <td>1 260</td>
+                            <td>1 600</td>
+                            <td>13</td>
+                        </tr>
+                        <tr>
+                            <td>XYZ-987</td>
+                            <td>2 000</td>
+                            <td>2 540</td>
+                            <td>0</td>
+                        </tr>
+                        <tr>
+                            <td>LMN-555</td>
+                            <td>950</td>
+                            <td>1 205</td>
+                            <td>8</td>
+                        </tr>
+                        </tbody>
+                    </table>
+
+                    <div class="card-tag">
+                        <span>output:</span> shoprenter_import.csv
+                    </div>
+                    <p class="card-footer">
+                        A rendszer oszlopokat rendez, nettóból bruttót számol, kiszűri a duplikált SKU-kat, javítja a kódolási hibákat.<br>
+                        A végeredmény: feltölthető, működő webshop import fájl – automatikusan.
+                    </p>
+                </div>
+            </aside>
+        </section>
+
+        <!-- Szolgáltatások -->
+        <section class="section" id="services">
+            <h2 class="section-title">Mit csinál meg helyetted a rendszer?</h2>
+            <p class="section-subtitle">
+                Nem kell Excel varázslónak lenned. Feltöltöd a beszállítói fájlt, a rendszer pedig egy
+                <span class="highlight">tiszta, importálható CSV-t</span> ad vissza.
+            </p>
+
+            <div class="grid-3">
+                <div class="card">
+                    <h3>Alap CSV rendrakás</h3>
+                    <p>A rendszer átrendezi az oszlopokat, javítja a fejlécet, megszünteti a kódolási gondokat (ékezet, elválasztó karakter).</p>
+                    <div class="pill-list">
+                        <span class="pill">Shoprenter</span>
+                        <span class="pill">WooCommerce</span>
+                        <span class="pill">Shopify</span>
+                    </div>
+                </div>
+                <div class="card">
+                    <h3>Nettó &rarr; bruttó / készlet</h3>
+                    <p>Automatikus bruttó ár számítás 27% ÁFA-val, készletmezők egységesítése (pl. „13 db” &rarr; 13), hibás sorok kiszűrése.</p>
+                    <div class="pill-list">
+                        <span class="pill">27% ÁFA</span>
+                        <span class="pill">több ezer sor</span>
+                        <span class="pill">árfrissítés</span>
+                    </div>
+                </div>
+                <div class="card">
+                    <h3>Dupla SKU kezelés</h3>
+                    <p>Duplikált SKU-k felismerése, készletek összeadása vagy jelzése a riportban – hogy ne maradjon szétesett árlista.</p>
+                    <div class="pill-list">
+                        <span class="pill">duplikátum szűrés</span>
+                        <span class="pill">SKU egységesítés</span>
+                        <span class="pill">biztonságos mód</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Lépések -->
+        <section class="section">
+            <h2 class="section-title">Hogyan működik az automata konvertálás?</h2>
+            <p class="section-subtitle">
+                Egyszerű folyamat, felesleges körök nélkül. Pár kattintás, és kész az importálható fájl.
+            </p>
+
+            <div class="steps">
+                <div>
+                    <div class="step-number">1</div>
+                    <div class="step-title">Feltöltöd a CSV-t</div>
+                    <p class="step-text">
+                        Beszállítói árlista, készlet CSV / XLS export a rendszeredből. Kiválasztod, milyen webshophoz kell.
+                    </p>
+                </div>
+                <div>
+                    <div class="step-number">2</div>
+                    <div class="step-title">A rendszer kitakarítja</div>
+                    <p class="step-text">
+                        Script átrendezi az oszlopokat, számol, kiszűri a hibás sorokat, egységesíti az ár- és készletmezőket.
+                    </p>
+                </div>
+                <div>
+                    <div class="step-number">3</div>
+                    <div class="step-title">Letöltöd a kész CSV-t</div>
+                    <p class="step-text">
+                        Letöltöd az importálásra kész fájlt, és be tudod húzni a webshopodba – kézi másolgatás nélkül.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Árak -->
+        <section class="section" id="pricing">
+            <h2 class="section-title">Egyszerű, átlátható árak</h2>
+            <p class="section-subtitle">
+                Minden használat előtt tudod, mire számíthatsz. A csomagok az automatikus feldolgozás összetettségétől függnek.
+            </p>
+
+            <div class="pricing-grid">
+                <div class="price-card">
+                    <div>
+                        <div class="price-label">Kisebb árlista</div>
+                        <div class="price-heading">Alap csomag</div>
+                        <div class="price-amount">5 000 – 8 000 Ft</div>
+                        <ul class="price-list">
+                            <li>Fejléc és oszlopok javítása</li>
+                            <li>Kódolás / elválasztó hibák kezelése</li>
+                            <li>Alap nettó/bruttó konverzió</li>
+                        </ul>
+                    </div>
+                    <div class="price-cta">
+                        Ideális egyszeri, kisebb importhoz.
+                    </div>
+                </div>
+
+                <div class="price-card" style="border-color: #22c55e;">
+                    <div>
+                        <div class="price-label">Több ezer termék</div>
+                        <div class="price-heading">Standard csomag</div>
+                        <div class="price-amount">10 000 – 15 000 Ft</div>
+                        <ul class="price-list">
+                            <li>Nettó &rarr; bruttó számítás 27% ÁFA-val</li>
+                            <li>Készlet normalizálása (számformátumok egységesítése)</li>
+                            <li>Duplikált SKU kezelés (összevonás / szűrés)</li>
+                        </ul>
+                    </div>
+                    <div class="price-cta">
+                        A leggyakoribb webshopos igényekre.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Automata CSV konvertáló -->
+        <section class="section" id="contact">
+            <h2 class="section-title">Töltsd fel a CSV-t, a rendszer elintézi</h2>
+            <p class="section-subtitle">
+                Válaszd ki a webshop rendszered, tölts fel egy beszállítói árlistát, és kapsz egy megtisztított, importálható CSV-t.
+            </p>
+
+            <div class="contact-wrapper">
+                <form method="POST" action="/convert" enctype="multipart/form-data">
+                    <!-- webshop típus -->
+                    <div class="form-group">
+                        <label for="platform">Webshop típusa</label>
+                        <select id="platform" name="platform">
+                            <option value="shoprenter">Shoprenter</option>
+                            <option value="woocommerce">WooCommerce</option>
+                            <option value="shopify">Shopify</option>
+                            <option value="other">Egyéb / saját rendszer</option>
+                        </select>
+                        <div class="form-hint">
+                            Ez alapján rendezhetők az oszlopok és a mezőnevek.
+                        </div>
+                    </div>
+
+                    <!-- csomag választás -->
+                    <div class="form-group">
+                        <label>Válassz csomagot</label>
+
+                        <label class="radio-label">
+                            <input type="radio" name="plan" value="basic" id="plan_basic" checked>
+                            <span>Alap csomag – kisebb árlista (5 000 Ft)</span>
+                        </label>
+
+                        <label class="radio-label">
+                            <input type="radio" name="plan" value="standard" id="plan_standard">
+                            <span>Standard csomag – több ezer termék (10 000 Ft)</span>
+                        </label>
+
+                        <div class="form-hint">
+                            Az árak megegyeznek a fenti csomagokkal. Válaszd azt, ami a fájlod méretéhez és bonyolultságához illik.
+                        </div>
+                    </div>
+
+                    <!-- opciók -->
+                    
+
+                    <!-- fájl feltöltés -->
+                    <div class="form-group">
+                        <label for="csv_file">CSV / TXT fájl feltöltése</label>
+                        <div class="form-hint">
+                            Beszállítói árlista / készlet .csv vagy .txt formátumban.
+                        </div>
+                    </div>
+
+                    <div class="file-upload">
+                        <label class="upload-label">
+                            <input
+                                type="file"
+                                id="csv_file"
+                                name="csv_file"
+                                class="upload-input"
+                                accept=".csv,.txt">
+                            <div class="upload-inner">
+                                <div class="upload-filename" id="uploadFilename">
+                                    Fájl kiválasztása
+                                </div>
+                                <div class="upload-help">
+                                    Válassz ki egy beszállítói árlista / készlet fájlt (.csv vagy .txt).
+                                </div>
+                            </div>
+                        </label>
+                    </div>
+
+                    <button type="submit" class="btn-primary" style="width: 100%; margin-top: 0.8rem;">
+                        CSV tisztítása &amp; fizetés
+                    </button>
+
+                    <p class="form-hint" style="margin-top: 0.4rem;">
+                        Először feltöltöd a fájlt, majd egy biztonságos fizetési oldalon tudsz fizetni a választott csomag szerint.
+                        Sikeres fizetés után egy letölthető, tisztított CSV fájlt kapsz vissza.
+                    </p>
+                </form>
+
+                <!-- jobb oldali magyarázó kártya -->
+                <div>
+                    <div class="card">
+                        <h3>Mit csinál a háttérben?</h3>
+                        <p style="font-size: 0.86rem; margin-bottom: 0.4rem;">
+                            • A script átnézi az oszlopneveket, kiszűri a problémás karaktereket.<br>
+                            • Megkeresi az ár- és készletmezőket, egységes formára hozza őket.<br>
+                            • Opcionálisan nettóból bruttót számol, 27% ÁFA-val.<br>
+                            • Kiveszi az üres vagy hibás sorokat a fájlból.<br>
+                            • Igény szerint duplikált SKU-kat kezel és készletet normalizál.
+                        </p>
+                        <p style="font-size: 0.86rem;">
+                            A cél: egy olyan CSV, amit
+                            <span class="highlight">gond nélkül be tudsz húzni a webshop rendszeredbe</span>,
+                            felesleges kézi Excel-mókolás nélkül.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-inner">
+            <div>© {{ year }} Webshop Árlista Automatizáló • CSV konvertálás &amp; árfrissítés</div>
+            <div class="footer-links">
+                <a href="#top">Vissza az elejére</a>
+            </div>
+        </div>
+    </footer>
+</div>
+
+<script>
+    document.addEventListener("DOMContentLoaded", () => {
+        // fájlnév kiírása a szaggatott dobozban
+        const fileInput = document.getElementById('csv_file');
+        const fileNameEl = document.getElementById('uploadFilename');
+
+        if (fileInput && fileNameEl) {
+            fileInput.addEventListener('change', function () {
+                if (this.files && this.files.length > 0) {
+                    fileNameEl.textContent = this.files[0].name;
+                } else {
+                    fileNameEl.textContent = 'Fájl kiválasztása';
+                }
+            });
+        }
+
+        // csomag → opciók automatikus beállítása
+        const planBasic = document.getElementById("plan_basic");
+        const planStandard = document.getElementById("plan_standard");
+
+        const optClean = document.getElementById("opt_clean_headers");
+        const optNet = document.getElementById("opt_net_to_gross");
+        const optStock = document.getElementById("opt_normalize_stock");
+        const optDedupe = document.getElementById("opt_dedupe_sku");
+
+        function applyPlan(plan) {
+            if (!optClean || !optNet || !optStock || !optDedupe) {
+                return;
+            }
+
+            if (plan === "basic") {
+                // Alap csomag: header + net→bruttó
+                optClean.checked = true;
+                optNet.checked = true;
+                optStock.checked = false;
+                optDedupe.checked = false;
+            }
+
+            if (plan === "standard") {
+                // Standard: minden funkció bekapcsolva
+                optClean.checked = true;
+                optNet.checked = true;
+                optStock.checked = true;
+                optDedupe.checked = true;
+            }
+        }
+
+        if (planBasic) {
+            planBasic.addEventListener("change", () => {
+                if (planBasic.checked) {
+                    applyPlan("basic");
+                }
+            });
+        }
+
+        if (planStandard) {
+            planStandard.addEventListener("change", () => {
+                if (planStandard.checked) {
+                    applyPlan("standard");
+                }
+            });
+        }
+
+        // első betöltéskor is igazítsuk a pipákat
+        if (planStandard && planStandard.checked) {
+            applyPlan("standard");
+        } else {
+            applyPlan("basic");
+        }
+    });
+</script>
+</body>
+</html>
